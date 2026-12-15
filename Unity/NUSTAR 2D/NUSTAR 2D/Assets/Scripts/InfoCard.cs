@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 using TMPro;
 
 public class InfoCard : MonoBehaviour
@@ -6,6 +7,12 @@ public class InfoCard : MonoBehaviour
     public TextMeshProUGUI nameText;
     public TextMeshProUGUI questionText;
     public TextMeshProUGUI answerText;
+
+    public Image photoImage;
+    public TextMeshProUGUI creditText;
+
+    public GameObject detailsPanel;
+    public TextMeshProUGUI detailsText;
 
     // Seconds the pop takes
     public float popDuration = 0.25f;
@@ -45,6 +52,9 @@ public class InfoCard : MonoBehaviour
         questionText.text = "How long do you think it takes for half of these atoms to disappear?";
         answerText.text = "";
 
+        ShowPhoto(isotope);
+        detailsPanel.SetActive(false);
+
         // Starting the pop animation
         popTimer = 0f;
     }
@@ -61,11 +71,49 @@ public class InfoCard : MonoBehaviour
         }
     }
 
+    // Hook this to the Nerdy details button's onClick in the Inspector
+    public void ToggleDetails()
+    {
+        if (currentIsotope == null) return;
+
+        detailsPanel.SetActive(!detailsPanel.activeSelf);
+
+        if (detailsPanel.activeSelf)
+        {
+            detailsText.text = currentIsotope.funFact
+                + "\nProtons: " + currentIsotope.isotopeProtons
+                + "\nNeutrons: " + currentIsotope.isotopeNeutrons
+                + "\nMass number: " + currentIsotope.GetMassNumber()
+                + "\nDecays by: " + currentIsotope.mainDecay
+                + "\nFound in nature: " + currentIsotope.naturalAbundance;
+        }
+    }
+
+    // If an isotope has no photo, the image hides itself so nothing breaks
+    private void ShowPhoto(Isotope isotope)
+    {
+        if (isotope.photo != null)
+        {
+            photoImage.gameObject.SetActive(true);
+            photoImage.sprite = isotope.photo;
+            creditText.text = isotope.photoCredit;
+        }
+        else
+        {
+            photoImage.gameObject.SetActive(false);
+            creditText.text = "";
+        }
+    }
+
     private void ShowWelcome()
     {
         currentIsotope = null;
         nameText.text = "Tap an isotope";
         questionText.text = "";
         answerText.text = "";
+
+        photoImage.gameObject.SetActive(false);
+        creditText.text = "";
+        detailsPanel.SetActive(false);
     }
 }

@@ -8,6 +8,19 @@ public class Isotope{
     public float isotopeHalfLife;
     public bool isotopeStability;
     public string isotopePrint;
+    public int isotopeProtons;
+    public int isotopeNeutrons;
+
+    public string mainDecay;
+    public string naturalAbundance;
+    [TextArea] public string funFact;
+    public Sprite photo;
+    public string photoCredit;
+
+    public int GetMassNumber()
+    {
+        return isotopeProtons + isotopeNeutrons;
+    }
 
     // Check that determins Band for isotopePrint
     public int Band()
